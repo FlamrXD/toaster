@@ -1,4 +1,3 @@
-"""Toaster Server: renders .blend files from Drive. Add --render-no-ui to run in a terminal."""
 import argparse, asyncio, queue, signal, time
 from pathlib import Path
 from libs import settings

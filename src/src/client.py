@@ -1,4 +1,3 @@
-"""Toaster Client: upload .blend files, cancel them, download finished renders."""
 import asyncio, json, queue, subprocess, sys, threading, time
 from pathlib import Path
 import slint
