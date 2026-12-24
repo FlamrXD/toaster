@@ -1,12 +1,14 @@
 """Keeps the newest official Blender for this computer in ~/.toaster/blender."""
-import hashlib, platform, re, shutil, subprocess, tarfile, time, urllib.request, zipfile
+import hashlib, platform, re, shutil, ssl, subprocess, tarfile, time, urllib.request, zipfile
+import certifi
 from .toaster import WORK, find_blender
 
 ROOT, SITE = WORK / "blender", "https://download.blender.org/release/"
 checked = 0
 
 def fetch(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Toaster/1.0"}), timeout=60)
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Toaster/1.0"}),
+        timeout=60, context=ssl.create_default_context(cafile=certifi.where()))
 
 def text(url):
     with fetch(url) as r: return r.read().decode()

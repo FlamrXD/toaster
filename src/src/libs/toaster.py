@@ -1,12 +1,12 @@
 """Drive access, one-renderer-at-a-time lock, and the render job."""
-import collections, datetime as dt, io, os, shlex, shutil, signal, socket, subprocess, threading, time, uuid
+import collections, datetime as dt, io, os, shlex, shutil, signal, socket, subprocess, sys, threading, time, uuid
 from pathlib import Path
 from google.auth.exceptions import RefreshError
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload, MediaInMemoryUpload, MediaIoBaseDownload
 from .gdrive.auth import get_drive_service
 
-COMPILED = "__compiled__" in globals()
+COMPILED = getattr(sys, "frozen", False)   # True in a PyInstaller build
 BASE = Path.home() / ".toaster" if COMPILED else Path(__file__).resolve().parents[2]
 WORK = Path.home() / ".toaster"          # not /tmp, which is often held in RAM
 LOCK, STALE, BEAT, CHUNK = ".render.lock", 600, 30, 8 * 1024 * 1024
@@ -190,7 +190,7 @@ class Renderer(threading.Thread):
         cmd = [self.blender] if os.path.exists(self.blender) else shlex.split(self.blender)
         # -Y stops scripts inside a .blend from running on this computer
         cmd += ["-b", "-Y", "--python-exit-code", "1", str(blend), "--python",
-                str(Path(__file__).with_name("render_script.bpy" if COMPILED else "render_script.py")), "--", str(folder / "out"), blend.stem]
+                str(Path(__file__).with_name("render_script.py")), "--", str(folder / "out"), blend.stem]
         self.step(f"Rendering {name}")
         tail = collections.deque(maxlen=20)
         self.proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

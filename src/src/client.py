@@ -1,3 +1,4 @@
+"""Toaster Client: upload .blend files, cancel them, download finished renders."""
 import asyncio, json, queue, subprocess, sys, threading, time
 from pathlib import Path
 import slint
@@ -35,7 +36,7 @@ class Client:
         def pick():
             try:
                 result = WORK / "picked.json"   # a windowless Windows app has no stdout
-                me = [sys.argv[0]] if COMPILED else [sys.executable, str(Path(__file__).resolve())]
+                me = [sys.executable] if COMPILED else [sys.executable, str(Path(__file__).resolve())]
                 subprocess.run(me + ["--pick", str(result)], check=True)
                 self.events.put(("add", json.loads(result.read_text(encoding="utf-8"))))
             except Exception:
