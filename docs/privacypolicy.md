@@ -18,7 +18,7 @@ Toaster uses the Google Drive API solely to download and upload files within a s
 Toaster's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
 ## 4. Open-Source Transparency
-The complete source code for Toaster is publicly available at [Link to Repository] under the [License Name, e.g., MIT / GPLv3] license. Anyone is free to inspect the code to verify our data-handling practices.
+The complete source code for Toaster is publicly available at [https://github.com/FlamrXD/toaster](https://github.com/FlamrXD/toaster) under the MIT license. Anyone is free to inspect the code to verify our data-handling practices.
 
 ## 5. Changes to This Policy
 If future updates to Toaster change how Google user data or local data is handled, we will update this policy and notify users prior to releasing the update.
