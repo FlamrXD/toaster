@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Toaster | Privacy Policy</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.min.js"></script>
+</head>
+<body>
+  <div id="content">Loading...</div>
+
+  <script>
+    const rawUrl = 'https://raw.githubusercontent.com/FlamrXD/toaster/refs/heads/main/docs/privacypolicy.md';
+
+    fetch(rawUrl)
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+        return response.text();
+      })
+      .then(markdownText => {
+        document.getElementById('content').innerHTML = marked.parse(markdownText);
+      })
+      .catch(error => {
+        document.getElementById('content').textContent = 'Could not load Markdown file.';
+        console.error(error);
+      });
+  </script>
+</body>
+</html>

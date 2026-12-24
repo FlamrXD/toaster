@@ -1,7 +1,0 @@
-client_secrets.json
-token.json
-embedded.py
-__pycache__/
-build/
-dist/
-release/

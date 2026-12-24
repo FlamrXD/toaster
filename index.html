@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toaster</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Icon font needed by <md-icon> -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+  </script>
+  <script type="module">
+    import '@material/web/all.js';
+    import {styles as typescaleStyles} from '@material/web/typography/md-typescale-styles.js';
+
+    document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Material 3 dark theme, orange */
+      --md-sys-color-primary: #FFB77C;
+      --md-sys-color-on-primary: #4D2600;
+      --md-sys-color-primary-container: #6D3900;
+      --md-sys-color-on-primary-container: #FFDCC2;
+      --md-sys-color-secondary: #E3C0A5;
+      --md-sys-color-on-secondary: #422B19;
+      --md-sys-color-surface: #19120C;
+      --md-sys-color-surface-container: #261E18;
+      --md-sys-color-on-surface: #EFE0D5;
+      --md-sys-color-on-surface-variant: #D6C3B6;
+      --md-sys-color-outline: #9F8D82;
+      --md-sys-color-outline-variant: #51443B;
+      --md-ref-typeface-brand: 'Roboto', sans-serif;
+      --md-ref-typeface-plain: 'Roboto', sans-serif;
+    }
+
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 2rem;
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    h1, p {
+      margin: 0;
+    }
+
+    h1 {
+      color: var(--md-sys-color-primary);
+    }
+
+    p {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+  </style>
+</head>
+<body>
+  <h1 class="md-typescale-display-medium">Toaster 🍞</h1>
+  <p class="md-typescale-body-large">A rendering farm app based on Google Drive.</p>
+
+  <md-filled-button href="https://github.com/FlamrXD/toaster" target="_blank">
+    <md-icon slot="icon">open_in_new</md-icon>
+    GitHub
+  </md-filled-button>
+</body>
+</html>
