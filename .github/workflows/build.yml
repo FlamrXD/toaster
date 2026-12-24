@@ -1,0 +1,45 @@
+name: Build Toaster
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y patchelf
+      - run: pip install -r src/requirements.txt nuitka
+      - name: Embed client secrets
+        env:
+          CLIENT_SECRETS: ${{ secrets.CLIENT_SECRETS }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+        run: python tools/embed_secrets.py
+      - name: Compile
+        shell: bash
+        working-directory: src/src
+        run: |
+          cp libs/render_script.py libs/render_script.bpy
+          common="--mode=onefile --assume-yes-for-downloads --output-dir=../../dist
+            --include-package=slint --include-package-data=slint --include-package-data=googleapiclient
+            --include-data-files=libs/widgets.slint=libs/widgets.slint
+            --include-data-files=libs/render_script.bpy=libs/render_script.bpy"
+          python -m nuitka $common --enable-plugin=tk-inter --windows-console-mode=disable \
+            --include-data-files=client.slint=client.slint --output-filename=ToasterClient client.py
+          python -m nuitka $common --windows-console-mode=attach \
+            --include-data-files=server.slint=server.slint --output-filename=ToasterServer server.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toaster-${{ runner.os }}
+          path: dist/Toaster*
+          if-no-files-found: error

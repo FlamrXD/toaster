@@ -1,0 +1,12 @@
+export component Btn inherits Rectangle {
+    in property <string> text;
+    in property <bool> hot;
+    callback clicked;
+    height: 30px; border-radius: 6px;
+    background: hot || touch.has-hover ? #ee8a2f : #3b424e;
+    HorizontalLayout {
+        padding-left: 14px; padding-right: 14px;
+        Text { text: root.text; color: root.hot || touch.has-hover ? #20242b : #edeff2; vertical-alignment: center; }
+    }
+    touch := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+}
