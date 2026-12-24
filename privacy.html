@@ -2,11 +2,103 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Toaster | Privacy Policy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/marked@18.4.4/lib/marked.umd.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Material 3 dark theme, orange */
+      --md-sys-color-primary: #FFB77C;
+      --md-sys-color-surface: #19120C;
+      --md-sys-color-surface-container: #261E18;
+      --md-sys-color-on-surface: #EFE0D5;
+      --md-sys-color-on-surface-variant: #D6C3B6;
+      --md-sys-color-outline-variant: #51443B;
+    }
+
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 2rem 1rem;
+      font-family: 'Roboto', sans-serif;
+      line-height: 1.6;
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    #content {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 45rem;
+      padding: 2rem 1.5rem;
+      background-color: var(--md-sys-color-surface-container);
+      border-radius: 28px;
+      overflow-wrap: break-word;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--md-sys-color-primary);
+      line-height: 1.25;
+      font-weight: 500;
+    }
+
+    p, li {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    a {
+      color: var(--md-sys-color-primary);
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style-position: inside;
+    }
+
+    li > p {
+      display: inline;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    table {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+      margin: 1rem auto;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+  </style>
 </head>
 <body>
-  <div id="content">Loading...</div>
+  <main id="content">Loading...</main>
 
   <script>
     const rawUrl = 'https://raw.githubusercontent.com/FlamrXD/toaster/refs/heads/main/docs/privacypolicy.md';

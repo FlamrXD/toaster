@@ -49,7 +49,8 @@
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 2rem;
+      padding: 2rem 2rem 4rem;
+      position: relative;
       font-family: 'Roboto', sans-serif;
       background-color: var(--md-sys-color-surface);
       color: var(--md-sys-color-on-surface);
@@ -59,6 +60,15 @@
       align-items: center;
       text-align: center;
       gap: 1rem;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 1.5rem;
+    }
+
+    footer a {
+      color: var(--md-sys-color-primary);
     }
 
     h1, p {
@@ -82,5 +92,9 @@
     <md-icon slot="icon">open_in_new</md-icon>
     GitHub
   </md-filled-button>
+
+  <footer class="md-typescale-body-medium">
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
 </body>
 </html>
