@@ -1,0 +1,64 @@
+name: Nightly (Build & Pre-release) 
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r src/requirements.txt pyinstaller
+      - name: Build
+        env:
+          CLIENT_SECRETS: ${{ secrets.CLIENT_SECRETS }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+        run: python tools/build.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: toaster-${{ runner.os }}
+          path: release/*
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Generate timestamp
+        id: meta
+        run: |
+          STAMP=$(date -u +"%Y%m%d-%H%M%S")
+          TITLE="Nightly $(date -u +'%Y-%m-%d %H:%M UTC')"
+          echo "tag=nightly-${STAMP}" >> "$GITHUB_OUTPUT"
+          echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
+
+      - name: Create Nightly Pre-Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ${{ steps.meta.outputs.title }}
+          target_commitish: ${{ github.sha }}
+          prerelease: true
+          files: artifacts/**/*
+          generate_release_notes: true
+          fail_on_unmatched_files: true
