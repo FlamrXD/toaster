@@ -1,6 +1,6 @@
 
 # Toaster 🍞
-[Website](https://flamrxd.github.io/toaster/) | [Download](https://flamrxd.github.io/toaster/download.html)
+[Website](https://flamr.fr.am/toaster/) | [Download](https://flamr.fr.am/toaster/download.html)
 
 An rendering farm app based on Google Drive.
 ## Installation + How to use
