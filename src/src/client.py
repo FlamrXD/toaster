@@ -114,7 +114,7 @@ class Client:
                 else:
                     Path(path).parent.mkdir(parents=True, exist_ok=True)
                     self.drive.download(fid, path, lambda f: say(f"Downloading {f:.0%}", f))
-                    self.events.put(("saved", fid)); say("Downloaded")
+                    self.events.put(("saved", fid)); say("Downloaded at .toaster/job/out/")
             except Abort: self.events.put(("drop", key))
             except Exception as e: say(f"Failed: {e}")
 
